@@ -33,7 +33,7 @@ test('menu is seeded with the mood-board spirits, four tabs, the mixer list and 
   assert.equal(status, 200)
   assert.deepEqual(body.categories, ['Spirits', 'Cocktails', 'Beer & Wine', 'Non-alcoholic'])
   assert.deepEqual(body.drinks.filter((d) => d.category === 'Spirits').map((d) => d.name), ['Whiskey', 'Bourbon', 'Gin', 'Vodka', 'Rum', 'Brandy', 'Cognac'])
-  assert.deepEqual(body.mixers, ['Coke', 'Coke Zero', 'Lemonade', 'Dry Ginger Ale', 'Soda Water', 'Tonic Water', 'Ginger Beer', 'On the rocks'])
+  assert.deepEqual(body.mixers, ['Coke', 'Coke Zero', 'Lemonade', 'Dry Ginger Ale', 'Soda Water', 'Tonic Water', 'Ginger Beer', 'Water', 'On the rocks'])
   assert.equal(body.other_mixer, 'Other')
   assert.deepEqual(body.strengths, ['light'])
   assert.deepEqual(body.fulfilments, ['collect', 'deliver'])
