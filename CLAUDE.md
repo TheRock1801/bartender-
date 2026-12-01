@@ -45,7 +45,11 @@ Personal side project for Rocky Judd, **not Harrows work**. A phone web app for 
 - Tapping a drink name (Menu tab, or inside an expanded order) opens the recipe sheet: instructions, ordered-tonight tally, mark run out, remove (confirm step; past orders keep the name).
 - Optional chime on new orders (needs a tap first).
 
-## Look (current, since 2026-11-25): the Aria & Jansen stationery style
+## Look (current, since 2026-12-01): greens and browns, cute Italian
+
+Rocky, 2026-12-01: "the theme for demis wedding is greens and browns - cute italian theme". Built on top of the A&J layout below (same structure, lowercase headings ending in a full stop, mono labels); only colours, display font and a few motifs changed. Tokens in `tailwind.config.js`: `cream`/`ivory` #F4EDDC parchment, `sand` #E6D8BA, `taupe` #9C7B5B brown hairlines, `cocoa`/`espresso` #3E2B1F dark chestnut text, `stone` #7F6E5E, **new `olive` #4B5B2E basil green** = `btn-primary`, every picked/selected state (chips, radio, fulfilment cards, "Choose" once added, active tab underline, bar toast, focus ring), `amber` #9A5530 terracotta brown (same sparing uses), `sage` #76863F (Made), `mist` #E3D9C4. Display font is **Fraunces** italic semibold with SOFT/WONK axes (`.display`, `.tab`), replacing League Spartan. Motifs: a 12px green gingham "tablecloth" strip across the top of the page (`body::after` in `src/index.css`, absolute so it scrolls away), an `OliveSprig` SVG beside the eyebrow in `CoupleNames`, eyebrow copy "salute! · ryleigh and demi". PWA icons: "D&R / SALUTE" Georgia italic on parchment with gingham bands top and bottom (regenerated with `@resvg/resvg-js` from a scratchpad script). Not seen in a real browser; build + 11 tests only.
+
+## Previous look (2026-11-25 → 2026-12-01): the Aria & Jansen stationery style
 
 Restored from commit `847e8be` (last A&J build) onto the current flow. Tokens: `cream`/`ivory` #F3E8DB (same paper; cards get a `taupe/40` rule instead of a tint), `sand` #DDC9B5, `taupe` #A58E7B (always used at /30–/60), `cocoa`/`espresso` #42362F, `stone` #897D74 (= cocoa/60 baked), `amber` #B85E28 burnt orange (sparing: last-orders banner, Preparing pill, light-pour chip, error toast), `sage` #7E8C74 (Made), `mist` #E5D5C5. Fonts: **League Spartan** 800 `display` = extra-bold, lowercase, tight, headings end in a full stop ("your order.", "menu.", "bar."); **IBM Plex Mono** for `label`/`eyebrow`/pills/hint lines; **Inter** body. `btn-primary` is solid cocoa (A&J), `btn-amber` exists, `btn-soft` is a cocoa outline, radius 0.375rem, no shadows. New class `.tab` (display bold lowercase) for menu/filter tabs. Copy is A&J's casual lowercase tone ("let's", "on it!", "go mingle."). **No drink illustrations or header art** in the UI any more (A&J was text-only hairline rows): `Glass`/`HeaderArt` in `src/art.tsx` are unused but kept; `CoupleNames` is now the A&J eyebrow + display header; `BackArrow`/`Check`/`CollectIcon`/`DeliverIcon` still used. The mixer page is now hairline radio rows under "<drink>." rather than cards; the fulfilment cards invert to cocoa when picked. Not seen in a real browser (headless hangs here); build + 11 tests only.
 
@@ -57,6 +61,7 @@ Tokens in `tailwind.config.js` keep the OLD colour names so shared classes work:
 
 ## Open items
 
+- **Demi & Ryleigh (2026-12-01):** Italian green/brown restyle pushed; Rocky to eyeball on his phone (gingham strip, sprig, Fraunces headings on narrow screens).
 - **Demi & Ryleigh (2026-11-25):** Rocky to run `supabase_demi_ryleigh_reset.sql`, check the new look on his phone, and say the wedding date if he wants it shown. The older items below are from the R&J round.
 
 - Rocky to run `supabase_riley_jasmine_reset.sql` (never run) OR `supabase_menu_2026-11-10.sql` (reset already run) and confirm, then place a test order on the live site. Until one of them runs, the live menu still shows the old cocktails and juices. Consider changing `BAR_PIN` on Vercel if the A&J crew still know the old one.

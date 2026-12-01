@@ -1,26 +1,27 @@
 /** @type {import('tailwindcss').Config} */
-// Design tokens: the Aria & Jansen stationery palette, brought back for Demi & Ryleigh
-// (2026-11-25). Colour names are shared with the classes used across the app; `stone`
-// and `mist` are the A&J "cocoa/60" and "sand/70" baked into solid colours.
+// Design tokens: Demi & Ryleigh's "greens and browns, cute Italian" look (2026-12-01).
+// Colour names are shared with the classes used across the app: cocoa = chestnut text,
+// olive = the green for buttons and anything picked, amber = terracotta-brown accents.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        cream: '#F3E8DB',   // warm ivory, page background
-        ivory: '#F3E8DB',   // cards and sheets: same paper, a fine taupe rule instead of a tint
-        sand: '#DDC9B5',    // secondary surfaces
-        taupe: '#A58E7B',   // borders (used at /30–/60)
-        peach: '#EBC3A5',   // decorative only
-        cocoa: '#42362F',   // espresso, body text
-        espresso: '#42362F',
-        stone: '#897D74',   // muted text
-        amber: '#B85E28',   // burnt orange, sparing accents
-        sage: '#7E8C74',    // "made" states only
-        mist: '#E5D5C5',    // cancelled / run out
+        cream: '#F4EDDC',   // parchment, page background
+        ivory: '#F4EDDC',   // cards and sheets: same paper, a fine rule instead of a tint
+        sand: '#E6D8BA',    // secondary surfaces
+        taupe: '#9C7B5B',   // brown hairlines (used at /30–/60)
+        peach: '#C9B27C',   // olive-gold, decorative only
+        cocoa: '#3E2B1F',   // dark chestnut, body text
+        espresso: '#3E2B1F',
+        stone: '#7F6E5E',   // muted text
+        olive: '#4B5B2E',   // basil green: primary buttons, selected states
+        amber: '#9A5530',   // terracotta brown, sparing accents
+        sage: '#76863F',    // olive green, "made" states
+        mist: '#E3D9C4',    // cancelled / run out
       },
       fontFamily: {
-        display: ['"League Spartan"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },

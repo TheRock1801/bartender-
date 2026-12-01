@@ -490,11 +490,29 @@ export function HeaderArt({ className = '' }: { className?: string }) {
 }
 
 // The couple's names in the A&J stationery style: a mono eyebrow, then bold lowercase with a full stop.
-export function CoupleNames({ size = 'lg', eyebrow = 'ryleigh and demi · drinks' }: { size?: 'lg' | 'sm'; eyebrow?: string }) {
+// Little olive sprig that sits beside the couple's names (Italian look, 2026-12-01).
+export function OliveSprig({ className = '' }: { className?: string }) {
+  const leaf = (x: number, y: number, r: number) => (
+    <ellipse cx={x} cy={y} rx="7" ry="2.6" transform={`rotate(${r} ${x} ${y})`} fill="#76863F" stroke="#4B5B2E" strokeWidth="0.8" />
+  )
+  return (
+    <svg className={className} width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+      <path d="M4 34 C 18 30, 34 22, 58 8" stroke="#4B5B2E" strokeWidth="1.3" strokeLinecap="round" />
+      {leaf(14, 27, -60)}{leaf(18, 34, 10)}{leaf(28, 21, -65)}{leaf(32, 29, 5)}{leaf(42, 15, -70)}{leaf(46, 22, 0)}{leaf(56, 4, -40)}
+      <ellipse cx="24" cy="31" rx="3.2" ry="4" fill="#3E2B1F" />
+      <ellipse cx="38" cy="22" rx="3.2" ry="4" fill="#4B5B2E" />
+    </svg>
+  )
+}
+
+export function CoupleNames({ size = 'lg', eyebrow = 'salute! · ryleigh and demi' }: { size?: 'lg' | 'sm'; eyebrow?: string }) {
   return (
     <div className="w-full">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className={`display mt-2 ${size === 'lg' ? 'text-[2.75rem]' : 'text-3xl'}`}>demi &amp; ryleigh.</h1>
+      <div className="flex items-end justify-between gap-3">
+        <p className="eyebrow">{eyebrow}</p>
+        <OliveSprig className="shrink-0 -mb-1" />
+      </div>
+      <h1 className={`display mt-1 ${size === 'lg' ? 'text-[2.75rem]' : 'text-3xl'}`}>demi &amp; ryleigh.</h1>
     </div>
   )
 }

@@ -73,7 +73,7 @@ export default function GuestApp() {
               <button
                 key={cat}
                 onClick={() => setTab(cat)}
-                className={`pb-2 -mb-px whitespace-nowrap tab border-b-2 transition ${activeTab === cat ? 'border-cocoa text-cocoa' : 'border-transparent text-cocoa/50'}`}
+                className={`pb-2 -mb-px whitespace-nowrap tab border-b-2 transition ${activeTab === cat ? 'border-olive text-olive' : 'border-transparent text-cocoa/50'}`}
                 aria-pressed={activeTab === cat}
               >
                 {cat}
@@ -249,7 +249,7 @@ function FulfilmentCard({ selected, onPick, icon, title, sub }: { selected: bool
       onClick={onPick}
       role="radio"
       aria-checked={selected}
-      className={`card relative flex flex-col items-center text-center gap-1 py-5 transition ${selected ? '!bg-cocoa !border-cocoa text-cream' : 'text-cocoa'}`}
+      className={`card relative flex flex-col items-center text-center gap-1 py-5 transition ${selected ? '!bg-olive !border-olive text-cream' : 'text-cocoa'}`}
     >
       <span className={`absolute top-2.5 right-2.5 ring-radio w-5 h-5 ${selected ? 'bg-cream border-cream text-cocoa' : ''}`}>{selected && <Check />}</span>
       <span>{icon}</span>

@@ -29,7 +29,7 @@ export function DrinkRows({ drinks, cart, onBump, onChoose, isSpirit, canOrder, 
               {!d.available && <span className="pill bg-sand/70 text-cocoa/80 mt-1">all gone, sorry</span>}
             </div>
             {off ? null : isSpirit ? (
-              <button className={`btn-soft px-4 py-2 ${total > 0 ? '!bg-cocoa !text-cream' : ''}`} onClick={() => onChoose(d)}>
+              <button className={`btn-soft px-4 py-2 ${total > 0 ? '!bg-olive !border-olive !text-cream' : ''}`} onClick={() => onChoose(d)}>
                 {total > 0 ? `${total} added` : 'choose'}
               </button>
             ) : total === 0 ? (
@@ -141,7 +141,7 @@ function MixerRow({ title, sub, selected, onPick, children }: { title: string; s
           <div className={`text-lg ${selected ? 'font-semibold' : ''}`}>{title}</div>
           {sub && <div className="font-mono text-xs text-cocoa/60">{sub}</div>}
         </div>
-        <span className={`ring-radio ${selected ? 'bg-cocoa border-cocoa text-cream' : ''}`}>{selected && <Check />}</span>
+        <span className={`ring-radio ${selected ? 'bg-olive border-olive text-cream' : ''}`}>{selected && <Check />}</span>
       </div>
       {children}
     </div>

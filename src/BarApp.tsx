@@ -141,7 +141,7 @@ function Bar({ pin, onLogout }: { pin: string; onLogout: () => void }) {
         />
       )}
 
-      {toast && <div className="fixed top-4 inset-x-4 mx-auto max-w-md z-40 rounded bg-cocoa text-cream px-4 py-3 text-center font-semibold fade-up">{toast}</div>}
+      {toast && <div className="fixed top-4 inset-x-4 mx-auto max-w-md z-40 rounded bg-olive text-cream px-4 py-3 text-center font-semibold fade-up">{toast}</div>}
     </main>
   )
 }
@@ -156,7 +156,7 @@ function Toggle({ on, label, onClick }: { on: boolean; label: string; onClick: (
 
 function TabBtn({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} className={`py-4 font-display font-bold text-base tracking-tight flex items-center justify-center ${active ? 'text-cocoa border-t-2 border-cocoa -mt-px' : 'text-cocoa/50'}`}>
+    <button onClick={onClick} className={`py-4 font-display font-bold text-base tracking-tight flex items-center justify-center ${active ? 'text-olive border-t-2 border-olive -mt-px' : 'text-cocoa/50'}`}>
       {children}
     </button>
   )
@@ -182,7 +182,7 @@ function Queue({ orders, now, act, loading, onShowDrink }: { orders: Order[]; no
     <div>
       <div className="flex gap-5 border-b border-taupe/30 overflow-x-auto -mx-5 px-5">
         {(Object.keys(labels) as Filter[]).map((f) => (
-          <button key={f} onClick={() => setFilter(f)} className={`pb-2 -mb-px whitespace-nowrap tab !text-base border-b-2 ${filter === f ? 'border-cocoa text-cocoa' : 'border-transparent text-cocoa/50'}`} aria-pressed={filter === f}>
+          <button key={f} onClick={() => setFilter(f)} className={`pb-2 -mb-px whitespace-nowrap tab !text-base border-b-2 ${filter === f ? 'border-olive text-olive' : 'border-transparent text-cocoa/50'}`} aria-pressed={filter === f}>
             {labels[f]} <span className="font-mono font-normal text-xs">{counts[f]}</span>
           </button>
         ))}
@@ -312,7 +312,7 @@ function NewOrder({ pin, drinks, categories, mixers, otherMixer, spiritsCategory
       <input className="input" placeholder="Whose drink?" value={guest} maxLength={60} onChange={(e) => setGuest(e.target.value)} />
       <div className="flex gap-2 items-center">
         {(['collect', 'deliver'] as Fulfilment[]).map((f) => (
-          <button key={f} onClick={() => setFulfilment(f)} className={`rounded border px-3 py-2 font-mono text-xs lowercase ${fulfilment === f ? 'bg-cocoa text-cream border-cocoa' : 'border-taupe/60 text-cocoa'}`} aria-pressed={fulfilment === f}>
+          <button key={f} onClick={() => setFulfilment(f)} className={`rounded border px-3 py-2 font-mono text-xs lowercase ${fulfilment === f ? 'bg-olive text-cream border-olive' : 'border-taupe/60 text-cocoa'}`} aria-pressed={fulfilment === f}>
             {f === 'collect' ? 'collect at bar' : 'deliver to table'}
           </button>
         ))}
@@ -322,7 +322,7 @@ function NewOrder({ pin, drinks, categories, mixers, otherMixer, spiritsCategory
       {tabs.length > 0 && (
         <div className="flex gap-6 border-b border-taupe/30 overflow-x-auto">
           {tabs.map(([cat]) => (
-            <button key={cat} onClick={() => setTab(cat)} className={`pb-2 -mb-px whitespace-nowrap tab !text-base border-b-2 ${activeTab === cat ? 'border-cocoa text-cocoa' : 'border-transparent text-cocoa/50'}`}>
+            <button key={cat} onClick={() => setTab(cat)} className={`pb-2 -mb-px whitespace-nowrap tab !text-base border-b-2 ${activeTab === cat ? 'border-olive text-olive' : 'border-transparent text-cocoa/50'}`}>
               {cat}
             </button>
           ))}
@@ -396,7 +396,7 @@ function MenuManager({ pin, drinks, categories, tally, onChange, onError, onShow
         />
         <div className="flex gap-2 flex-wrap">
           {cats.map((c) => (
-            <button key={c} onClick={() => setCat(c)} className={`rounded border px-3 py-1.5 font-mono text-xs lowercase ${cat === c ? 'bg-cocoa text-cream border-cocoa' : 'border-taupe/60 text-cocoa'}`}>{c.toLowerCase()}</button>
+            <button key={c} onClick={() => setCat(c)} className={`rounded border px-3 py-1.5 font-mono text-xs lowercase ${cat === c ? 'bg-olive text-cream border-olive' : 'border-taupe/60 text-cocoa'}`}>{c.toLowerCase()}</button>
           ))}
         </div>
         {cat === 'Spirits' && <p className="text-xs text-cocoa/60">Guests pick the mixer themselves, so just the spirit's name here.</p>}
