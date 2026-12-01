@@ -12,7 +12,7 @@
 -- drops the old guests table, throws away orders from before today (the A&J wedding and
 -- any old tests), and makes the drinks table match the menu in lib/store.js exactly
 -- (Spirits / Aperol Spritz, Moscow Mule / Beer & Wine /
--- Lemonade, Sparkling water). Drinks not on that list are deleted; past order lines keep
+-- Punch, Juice, Coke, Lemonade, Water, Sparkling water). Drinks not on that list are deleted; past order lines keep
 -- their drink_name so nothing in the history breaks.
 
 create extension if not exists pgcrypto;
@@ -113,8 +113,11 @@ with new_menu (name, description, category, sort) as (values
   ('Red wine', '', 'Beer & Wine', 31),
   ('White wine', '', 'Beer & Wine', 32),
   ('Sparkling wine', '', 'Beer & Wine', 33),
-  ('Lemonade', '', 'Non-alcoholic', 40),
-  ('Sparkling water', '', 'Non-alcoholic', 41)
+  ('Juice', '', 'Non-alcoholic', 40),
+  ('Coke', '', 'Non-alcoholic', 41),
+  ('Lemonade', '', 'Non-alcoholic', 42),
+  ('Water', '', 'Non-alcoholic', 43),
+  ('Sparkling water', '', 'Non-alcoholic', 44)
 )
 update order_items set drink_id = null
   where drink_id in (
@@ -137,8 +140,11 @@ with new_menu (name, description, category, sort) as (values
   ('Red wine', '', 'Beer & Wine', 31),
   ('White wine', '', 'Beer & Wine', 32),
   ('Sparkling wine', '', 'Beer & Wine', 33),
-  ('Lemonade', '', 'Non-alcoholic', 40),
-  ('Sparkling water', '', 'Non-alcoholic', 41)
+  ('Juice', '', 'Non-alcoholic', 40),
+  ('Coke', '', 'Non-alcoholic', 41),
+  ('Lemonade', '', 'Non-alcoholic', 42),
+  ('Water', '', 'Non-alcoholic', 43),
+  ('Sparkling water', '', 'Non-alcoholic', 44)
 )
 delete from drinks d
   where not exists (select 1 from new_menu m where m.name = d.name and m.category = d.category);
@@ -159,8 +165,11 @@ with new_menu (name, description, category, sort) as (values
   ('Red wine', '', 'Beer & Wine', 31),
   ('White wine', '', 'Beer & Wine', 32),
   ('Sparkling wine', '', 'Beer & Wine', 33),
-  ('Lemonade', '', 'Non-alcoholic', 40),
-  ('Sparkling water', '', 'Non-alcoholic', 41)
+  ('Juice', '', 'Non-alcoholic', 40),
+  ('Coke', '', 'Non-alcoholic', 41),
+  ('Lemonade', '', 'Non-alcoholic', 42),
+  ('Water', '', 'Non-alcoholic', 43),
+  ('Sparkling water', '', 'Non-alcoholic', 44)
 )
 update drinks d set description = m.description, sort = m.sort, available = true
   from new_menu m where m.name = d.name and m.category = d.category;
@@ -181,8 +190,11 @@ with new_menu (name, description, category, sort) as (values
   ('Red wine', '', 'Beer & Wine', 31),
   ('White wine', '', 'Beer & Wine', 32),
   ('Sparkling wine', '', 'Beer & Wine', 33),
-  ('Lemonade', '', 'Non-alcoholic', 40),
-  ('Sparkling water', '', 'Non-alcoholic', 41)
+  ('Juice', '', 'Non-alcoholic', 40),
+  ('Coke', '', 'Non-alcoholic', 41),
+  ('Lemonade', '', 'Non-alcoholic', 42),
+  ('Water', '', 'Non-alcoholic', 43),
+  ('Sparkling water', '', 'Non-alcoholic', 44)
 )
 insert into drinks (name, description, category, sort)
   select m.name, m.description, m.category, m.sort from new_menu m

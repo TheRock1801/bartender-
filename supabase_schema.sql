@@ -69,8 +69,11 @@ insert into drinks (name, description, category, sort) values
   ('Red wine', '', 'Beer & Wine', 31),
   ('White wine', '', 'Beer & Wine', 32),
   ('Sparkling wine', '', 'Beer & Wine', 33),
-  ('Lemonade', '', 'Non-alcoholic', 40),
-  ('Sparkling water', '', 'Non-alcoholic', 41)
+  ('Juice', '', 'Non-alcoholic', 40),
+  ('Coke', '', 'Non-alcoholic', 41),
+  ('Lemonade', '', 'Non-alcoholic', 42),
+  ('Water', '', 'Non-alcoholic', 43),
+  ('Sparkling water', '', 'Non-alcoholic', 44)
 on conflict do nothing;
 
 insert into settings (key, value) values
