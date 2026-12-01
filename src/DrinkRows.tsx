@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import type { Drink, Strength } from './api'
-import { BackArrow, Check } from './art'
+import { BackArrow, Check, Glass } from './art'
 import { cartKey, drinkQty, itemLabel, type Cart } from './cart'
 
 // One tab's worth of drinks. A spirit row has a "Choose" button that opens the mixer
@@ -23,6 +23,7 @@ export function DrinkRows({ drinks, cart, onBump, onChoose, isSpirit, canOrder, 
         const total = drinkQty(cart, d.id)
         return (
           <div key={d.id} className={`row flex items-center gap-3 ${compact ? 'py-2.5' : 'py-4'} ${off ? 'opacity-60' : ''}`}>
+            <Glass name={d.name} size={compact ? 32 : 42} />
             <div className="flex-1 min-w-0">
               <div className={`font-semibold leading-tight ${compact ? '' : 'text-lg'}`}>{d.name}</div>
               {d.description && !compact && <div className="text-sm text-cocoa/60">{d.description}</div>}
@@ -76,10 +77,13 @@ export function MixerSheet({ drink, mixers, otherMixer, strengths, cart, onAdd, 
     <div className="fixed inset-0 z-30 bg-cream overflow-y-auto" role="dialog" aria-modal="true" aria-label={`${drink.name}: choose your mixer`}>
       <main className="min-h-dvh max-w-lg mx-auto px-6 pt-4 pb-36">
         <BackArrow onClick={onClose} />
-        <div className="mt-2">
-          <p className="eyebrow">{drink.category}</p>
-          <h2 className="display text-[2.5rem] mt-2">{drink.name}.</h2>
-          <p className="font-mono text-xs text-cocoa/60 mt-2">what do you want with it?</p>
+        <div className="mt-2 flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <p className="eyebrow">{drink.category}</p>
+            <h2 className="display text-[2.5rem] mt-2">{drink.name}.</h2>
+            <p className="font-mono text-xs text-cocoa/60 mt-2">what do you want with it?</p>
+          </div>
+          <Glass name={drink.name} size={76} />
         </div>
 
         <div className="mt-5 divider flex flex-col" role="radiogroup">
@@ -162,6 +166,7 @@ export function CartSummary({ cart, drinks, onBump }: {
     <ul className="flex flex-col">
       {lines.map((l) => (
         <li key={cartKey(l.drink_id, l.mixer, l.strength)} className="row flex items-center gap-2">
+          <Glass name={nameOf(l.drink_id)} size={32} />
           <span className="flex-1 font-semibold">{itemLabel(nameOf(l.drink_id), l.mixer, l.strength)}</span>
           <Stepper qty={l.qty} onDelta={(n) => onBump(l.drink_id, l.mixer, n, l.strength)} label={nameOf(l.drink_id)} />
         </li>

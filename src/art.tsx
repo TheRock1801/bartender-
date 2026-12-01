@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
-// All the artwork is inline SVG, drawn in one style (thin cocoa line, soft amber and
-// terracotta fills, no background) so it sits on the cream page instead of looking
+// All the artwork is inline SVG, drawn in one style (thin chestnut line, soft amber,
+// olive and terracotta fills, no background) so it sits on the cream page instead of looking
 // pasted on. A drink gets its icon by matching its name; anything unknown gets the tumbler.
 
-const LINE = '#4A3A2E'
+const LINE = '#3E2B1F'
 const AMBER = '#D9A05A'
 const AMBER_DARK = '#B56B3A'
 const BROWN = '#7A4A2B'
@@ -20,6 +20,9 @@ const CRANBERRY = '#B23A4E'
 const ORANGE = '#E4913F'
 const PINEAPPLE = '#E8C65A'
 const WATER = '#EEF0EA'
+const COPPER = '#B8734A'
+const COPPER_LIGHT = '#E3A884'
+const PUNCH = '#C25A4E'
 
 type IconProps = { size: number; className?: string }
 
@@ -383,6 +386,29 @@ const ICONS: Record<string, (p: IconProps) => ReactNode> = {
       <path d="M27 14 Q25 18 27 21 M33 12 Q31 17 33 21" strokeOpacity="0.5" />
     </Svg>
   ),
+  mule: (p) => (
+    <Svg {...p}>
+      <path d="M33 13 L34 32" stroke={LINE} strokeWidth="1.5" />
+      <Mint />
+      <path d="M16 18 L18.5 48 Q18.8 51 21.8 51 H40.2 Q43.2 51 43.5 48 L46 18 Z" fill={COPPER} />
+      <path d="M21 22 L22.6 46" stroke={COPPER_LIGHT} strokeWidth="2.4" />
+      <path d="M46 23 Q55 23 54.5 32 Q54 40 44.5 40" strokeWidth="2.2" />
+      <ellipse cx="31" cy="18" rx="15" ry="2.6" fill={COPPER_LIGHT} />
+      <path d="M15 15 Q20 9 26 15 Z" fill={LIME} strokeWidth="1.1" />
+    </Svg>
+  ),
+  punch: (p) => (
+    <Svg {...p}>
+      <path d="M14 24 Q14 50 32 50 Q50 50 50 24 Z" fill={ICE} />
+      <path d="M15.2 30 Q32 33 48.8 30 Q47 48 32 48 Q17 48 15.2 30 Z" fill={PUNCH} stroke="none" />
+      <path d="M14 24 Q14 50 32 50 Q50 50 50 24" />
+      <ellipse cx="32" cy="24" rx="18" ry="3" fill={ICE} fillOpacity="0.6" />
+      <path d="M14.5 29 Q6 29 6.5 36 Q7 42 16 41" />
+      <CitrusWheel cx={40} cy={22} r={6} color={ORANGE} segments="#B2621F" />
+      <circle cx="26" cy="31" r="2.6" fill={CRANBERRY} strokeWidth="1" /><circle cx="31" cy="34" r="2.2" fill={CRANBERRY} strokeWidth="1" />
+      <path d="M22 43 Q25 41 28 43" stroke={ICE} strokeOpacity="0.7" />
+    </Svg>
+  ),
   tumbler: (p) => (
     <Svg {...p}><Tumbler liquid={AMBER}><IceCubes /></Tumbler></Svg>
   ),
@@ -390,6 +416,8 @@ const ICONS: Record<string, (p: IconProps) => ReactNode> = {
 
 // First matching rule wins, so the specific names sit above the general ones.
 const RULES: [RegExp, keyof typeof ICONS][] = [
+  [/mule/, 'mule'],
+  [/punch/, 'punch'],
   [/espresso|martini/, 'espresso martini'],
   [/old fashioned/, 'old fashioned'],
   [/margarita/, 'margarita'],
